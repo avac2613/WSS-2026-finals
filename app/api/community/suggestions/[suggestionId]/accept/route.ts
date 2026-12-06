@@ -46,7 +46,7 @@ export async function POST(request: NextRequest, context: Context) {
       const accepted = await CommunitySuggestion.findOneAndUpdate(
         { _id: suggestionId, status: 'pending' },
         { $set: { status: 'accepted', rewardPoints: CORRECTION_REWARD_POINTS, acceptedAt: new Date() } },
-        { new: true, session },
+        { returnDocument: 'after', session },
       ).lean()
       if (!accepted) throw new AcceptRouteError('이미 처리된 수정 의견입니다.', 409)
 

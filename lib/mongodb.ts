@@ -1,4 +1,9 @@
+import dns from 'node:dns'
 import mongoose from 'mongoose'
+
+if (process.env.NODE_ENV !== 'production') {
+  dns.setServers(['8.8.8.8', '1.1.1.1'])
+}
 
 type MongooseCache = {
   conn: typeof mongoose | null
@@ -28,12 +33,10 @@ export default async function connectMongoDB() {
   }
 
   if (!cached.promise) {
-    cached.promise = mongoose
-      .connect(uri, { bufferCommands: false })
-      .catch((error) => {
-        cached.promise = null
-        throw error
-      })
+    cached.promise = mongoose.connect(uri).catch((error) => {
+      cached.promise = null
+      throw error
+    })
   }
   cached.conn = await cached.promise
   return cached.conn

@@ -33,7 +33,7 @@ export async function consumeRateLimit(
   const updated = await RateLimit.findOneAndUpdate(
     { key, resetAt: { $gt: new Date(now) }, count: { $lt: limit } },
     { $inc: { count: 1 } },
-    { new: true },
+    { returnDocument: 'after' },
   ).lean()
   if (updated) return { allowed: true, retryAfterSec: 0 }
 
