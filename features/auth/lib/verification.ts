@@ -109,7 +109,7 @@ export async function checkCode(
     const updated = await VerificationCode.findOneAndUpdate(
       { userId },
       { $inc: { attempts: 1 } },
-      { new: true },
+      { returnDocument: 'after' },
     ).lean<VerificationCodeDoc>()
     const attempts = updated?.attempts ?? CODE_MAX_ATTEMPTS
     if (attempts >= CODE_MAX_ATTEMPTS) {
