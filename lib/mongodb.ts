@@ -1,13 +1,5 @@
 import mongoose from 'mongoose'
 
-const MONGODB_URI = process.env.MONGODB_URI
-
-if (!MONGODB_URI) {
-  throw new Error(
-    '환경 변수 MONGODB_URI가 설정되지 않았습니다. .env.local 파일을 확인해 주세요.',
-  )
-}
-
 type MongooseCache = {
   conn: typeof mongoose | null
   promise: Promise<typeof mongoose> | null
@@ -26,8 +18,22 @@ global.mongooseCache = cached
 
 export default async function connectMongoDB() {
   if (cached.conn) return cached.conn
+
+  // 빌드 중에는 검사하지 않고, 실제로 DB에 연결할 때만 확인 (Vercel 빌드 실패 방지)
+  const uri = process.env.MONGODB_URI
+  if (!uri) {
+    throw new Error(
+      '환경 변수 MONGODB_URI가 설정되지 않았습니다. .env.local 파일(배포 시 Vercel 환경 변수)을 확인해 주세요.',
+    )
+  }
+
   if (!cached.promise) {
-    cached.promise = mongoose.connect(MONGODB_URI!, { bufferCommands: false })
+    cached.promise = mongoose
+      .connect(uri, { bufferCommands: false })
+      .catch((error) => {
+        cached.promise = null
+        throw error
+      })
   }
   cached.conn = await cached.promise
   return cached.conn
