@@ -1,0 +1,11 @@
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--card-gap); }
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-2); color: var(--color-primary); font-size: var(--text-xs); }
+.stats { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-4) 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+.stats span:first-child { color: var(--color-point); font-weight: var(--weight-medium); }
+.pending { margin: 0 0 var(--space-4); color: var(--color-text-muted); font-size: var(--text-sm); }
+.pending strong { color: var(--color-text); }
+.actions { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.actions a { color: var(--color-primary); text-decoration: none; font-size: var(--text-sm); font-weight: var(--weight-medium); }
+.public, .private { display: inline-flex; margin-top: var(--space-3); padding: 3px 9px; border-radius: var(--radius-full); font-size: var(--text-xs); }
+.public { color: var(--color-success); background: var(--color-success-soft); }
+.private { color: var(--color-text-muted); background: var(--color-surface-muted); }

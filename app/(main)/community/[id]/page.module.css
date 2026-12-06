@@ -1,0 +1,5 @@
+.stats { display: flex; flex-wrap: wrap; gap: var(--space-4); color: var(--color-text-muted); font-size: var(--text-sm); }
+.stats span:first-child { color: var(--color-point); font-weight: var(--weight-medium); }
+.summary { max-width: var(--reading-width); line-height: var(--leading-relaxed); white-space: pre-wrap; overflow-wrap: anywhere; }
+.locked { margin-top: var(--space-5); padding: var(--space-4); border-radius: var(--radius); background: var(--color-surface-muted); }
+.locked p { margin: var(--space-1) 0 0; color: var(--color-text-muted); font-size: var(--text-sm); }

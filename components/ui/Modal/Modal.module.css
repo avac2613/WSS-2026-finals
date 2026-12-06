@@ -1,0 +1,123 @@
+/* 브라우저 기본 <dialog> 초기화 */
+.dialog {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  max-width: calc(100vw - var(--space-6));
+  max-height: calc(100dvh - var(--space-6));
+  overflow: visible;
+}
+
+.dialog::backdrop {
+  background-color: var(--color-overlay);
+  animation: fade-in var(--transition-base);
+}
+
+.dialog[open] .panel {
+  animation: pop-in var(--transition-base);
+}
+
+/* 너비 */
+.sm {
+  width: 420px;
+}
+
+.md {
+  width: 560px;
+}
+
+.lg {
+  width: 720px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - var(--space-6));
+  background-color: var(--color-surface);
+  border: var(--card-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-float);
+}
+
+.panel:focus {
+  outline: none;
+}
+
+/* ---------- 머리말 ---------- */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-5) var(--space-4);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.title {
+  font-size: var(--text-lg);
+}
+
+.description {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  margin: calc(var(--space-1) * -1) calc(var(--space-2) * -1) 0 0;
+  border-radius: var(--radius);
+  color: var(--color-text-subtle);
+}
+
+.close:hover:not(:disabled) {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+/* ---------- 본문: 길면 이 안에서만 스크롤 ---------- */
+.body {
+  padding: 0 var(--space-5) var(--space-5);
+  overflow-y: auto;
+}
+
+/* ---------- 버튼 영역 ---------- */
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+/* 휴대폰: 버튼을 꽉 채워 누르기 쉽게 */
+@media (max-width: 480px) {
+  .footer > * {
+    flex: 1;
+  }
+}

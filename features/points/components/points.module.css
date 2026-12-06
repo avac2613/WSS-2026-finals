@@ -1,0 +1,234 @@
+/* 포인트·출석 화면 공통 스타일 (색·간격은 styles/tokens.css 값 사용) */
+
+/* ---------- 포인트 화면 위쪽 두 카드 ---------- */
+.topGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--card-gap);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .topGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 잔액 ---------- */
+.balance {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  font-size: 2.25rem;
+  font-weight: var(--weight-bold);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-point);
+  font-variant-numeric: tabular-nums;
+}
+
+.balanceUnit {
+  font-size: var(--text-lg);
+}
+
+/* 포인트 모으는 법 · 쓰는 곳 */
+.rules {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.rules li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.rules strong {
+  flex-shrink: 0;
+  color: var(--color-text);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 출석 달력 ---------- */
+.calendar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.calendarTitle {
+  font-weight: var(--weight-bold);
+}
+
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-1);
+  text-align: center;
+}
+
+.weekday {
+  padding-bottom: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
+.day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 40px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 출석한 날 */
+.attended {
+  background-color: var(--color-point-soft);
+  color: var(--color-point);
+  font-weight: var(--weight-bold);
+}
+
+/* 오늘 */
+.today {
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+/* 아직 안 온 날 */
+.future {
+  color: var(--color-text-subtle);
+}
+
+.legend {
+  display: flex;
+  gap: var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.legendMark {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+}
+
+/* ---------- 포인트 내역 ---------- */
+.historyList {
+  display: flex;
+  flex-direction: column;
+}
+
+.historyItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.historyItem:first-child {
+  padding-top: 0;
+}
+
+.historyItem:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.historyMain {
+  min-width: 0;
+}
+
+.historyReason {
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.historyMeta {
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.historySide {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.plus,
+.minus {
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.plus {
+  color: var(--color-point);
+}
+
+.minus {
+  color: var(--color-text-muted);
+}
+
+.pagination {
+  margin-top: var(--space-5);
+}
+
+/* ---------- 대시보드 위젯 ---------- */
+.widget {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.widgetTitle {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+}
+
+.widgetHint {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.recentList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.recentItem {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.recentReason {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

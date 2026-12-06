@@ -1,0 +1,350 @@
+/* 색·여백·글자 크기는 styles/tokens.css 값을 사용 (다크모드 자동) */
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.error {
+  margin-top: var(--space-3);
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}
+
+/* ---------- 문제 설정 ---------- */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.legend {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold, 600);
+}
+
+.segment {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius);
+  background-color: var(--color-surface-muted);
+}
+
+.segItem,
+.segActive {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-height-sm);
+  padding: 0 var(--space-4);
+  border-radius: calc(var(--radius) - 2px);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.segItem {
+  color: var(--color-text-muted);
+}
+
+.segItem:hover {
+  color: var(--color-text);
+}
+
+.segActive {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.segItem input,
+.segActive input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segItem:has(input:focus-visible),
+.segActive:has(input:focus-visible) {
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+.fieldset:disabled .segItem,
+.fieldset:disabled .segActive,
+.fieldset:disabled .typeCard,
+.fieldset:disabled .typeCardActive {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* 유형 선택 카드 */
+.typeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.typeCard,
+.typeCardActive {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.typeCard:hover {
+  border-color: var(--color-border-strong);
+}
+
+.typeCardActive {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+}
+
+.typeCard input,
+.typeCardActive input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.typeCard:has(input:focus-visible),
+.typeCardActive:has(input:focus-visible) {
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+.typeName {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.typeHint {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs, 12px);
+}
+
+.dimmed {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+}
+
+.submitRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+/* ---------- 최근 문제 목록 ---------- */
+.recentList {
+  display: flex;
+  flex-direction: column;
+}
+
+.recentItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border);
+  color: inherit;
+  text-decoration: none;
+}
+
+.recentItem:first-child {
+  border-top: 0;
+}
+
+.recentItem:hover .recentTitle {
+  color: var(--color-primary);
+}
+
+.recentTitle {
+  font-weight: var(--weight-medium);
+}
+
+/* ---------- 문제 풀기 ---------- */
+.questionList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.qHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.qNum {
+  font-weight: var(--weight-semibold, 600);
+  color: var(--color-primary);
+}
+
+.qText {
+  line-height: var(--leading-relaxed);
+  white-space: pre-wrap;
+  font-weight: var(--weight-medium);
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.choice,
+.choiceActive {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  line-height: var(--leading-relaxed);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.choice:hover {
+  border-color: var(--color-border-strong);
+}
+
+.choiceActive {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+}
+
+.choice input,
+.choiceActive input {
+  margin-top: 4px;
+  accent-color: var(--color-primary);
+}
+
+.oxRow {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.oxButton,
+.oxActive {
+  flex: 1;
+  max-width: 160px;
+  height: 64px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-text);
+  font-size: 1.6rem;
+  font-weight: var(--weight-semibold, 600);
+  cursor: pointer;
+}
+
+.oxActive {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.answerInput {
+  margin-top: var(--space-3);
+}
+
+.progress {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* ---------- 결과 ---------- */
+.scoreBox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+
+.scoreNum {
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+.resultItem {
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.resultItem:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.answerGrid {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-1) var(--space-3);
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+}
+
+.answerGrid dt {
+  color: var(--color-text-muted);
+}
+
+.answerGrid dd {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.explain {
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background-color: var(--color-surface-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  white-space: pre-wrap;
+}

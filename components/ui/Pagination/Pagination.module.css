@@ -1,0 +1,54 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+a.item:hover,
+button.item:hover {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+/* 현재 페이지 */
+.active,
+a.active:hover,
+button.active:hover {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* 맨 앞·맨 뒤에서 화살표 비활성 */
+.disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.gap {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 24px;
+  height: 36px;
+  padding-bottom: 8px;
+  color: var(--color-text-subtle);
+}
