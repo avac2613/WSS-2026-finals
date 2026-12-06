@@ -32,6 +32,7 @@ const LectureSchema = new Schema<LectureDocument>(
   { timestamps: true },
 )
 
+LectureSchema.index({ author: 1, updatedAt: -1 })
 const Lecture: Model<LectureDocument> =
   (mongoose.models.Lecture as Model<LectureDocument> | undefined) ??
   mongoose.model<LectureDocument>('Lecture', LectureSchema)

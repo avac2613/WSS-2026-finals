@@ -10,7 +10,6 @@ export type LectureInput = {
   content?: string
   summary: string
   tags?: unknown
-  author?: string
 }
 
 function serialize(doc: any) {
@@ -28,7 +27,7 @@ function serialize(doc: any) {
   }
 }
 
-export async function createLecture(input: LectureInput) {
+export async function createLecture(author: string, input: LectureInput) {
   await connectMongoDB()
   const doc = await Lecture.create({
     title: input.title.trim(),
@@ -38,16 +37,18 @@ export async function createLecture(input: LectureInput) {
     summary: input.summary.trim(),
     // 클라이언트가 보낸 값이므로 다시 정리 (문자열 배열, 최대 5개·20자)
     tags: normalizeTags(input.tags),
-    author: input.author?.trim() || 'guest',
+    author,
   })
   return serialize(doc)
 }
 
+/* author: 로그인한 회원 id. 모든 조회·수정·삭제를 본인 자료로만 제한 */
 export async function getLectures(
+  author: string,
   filters: { category?: string; q?: string } = {},
 ) {
   await connectMongoDB()
-  const query: Record<string, unknown> = {}
+  const query: Record<string, unknown> = { author }
   if (filters.category && filters.category !== '전체')
     query.category = filters.category
   if (filters.q?.trim()) {
@@ -63,16 +64,16 @@ export async function getLectures(
   return docs.map(serialize)
 }
 
-export async function getLecture(id: string) {
+export async function getLecture(id: string, author: string) {
   if (!Types.ObjectId.isValid(id)) return null
   await connectMongoDB()
-  const doc = await Lecture.findById(id).lean()
+  const doc = await Lecture.findOne({ _id: id, author }).lean()
   return doc ? serialize(doc) : null
 }
 
-export async function getLectureCategories() {
+export async function getLectureCategories(author: string) {
   await connectMongoDB()
-  const values = await Lecture.distinct('category')
+  const values = await Lecture.distinct('category', { author })
   return values
     .filter(
       (value): value is string => typeof value === 'string' && value.length > 0,
@@ -80,7 +81,11 @@ export async function getLectureCategories() {
     .sort()
 }
 
-export async function updateLecture(id: string, input: Partial<LectureInput>) {
+export async function updateLecture(
+  id: string,
+  author: string,
+  input: Partial<Omit<LectureInput, 'author'>>,
+) {
   if (!Types.ObjectId.isValid(id)) return null
   await connectMongoDB()
   const update: Record<string, string | string[]> = {}
@@ -91,21 +96,20 @@ export async function updateLecture(id: string, input: Partial<LectureInput>) {
     'category',
     'content',
     'summary',
-    'author',
   ] as const) {
     const value = input[key]
     if (typeof value === 'string') update[key] = value.trim()
   }
-  const doc = await Lecture.findByIdAndUpdate(id, update, {
-    new: true,
+  const doc = await Lecture.findOneAndUpdate({ _id: id, author }, update, {
+    returnDocument: 'after',
     runValidators: true,
   }).lean()
   return doc ? serialize(doc) : null
 }
 
-export async function deleteLecture(id: string) {
+export async function deleteLecture(id: string, author: string) {
   if (!Types.ObjectId.isValid(id)) return false
   await connectMongoDB()
-  const result = await Lecture.findByIdAndDelete(id)
-  return Boolean(result)
+  const result = await Lecture.deleteOne({ _id: id, author })
+  return result.deletedCount === 1
 }

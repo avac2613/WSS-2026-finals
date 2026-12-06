@@ -6,6 +6,9 @@ import EmptyState from '@/components/ui/EmptyState/EmptyState'
 import PageContainer from '@/components/layout/pageContainer/PageContainer'
 import { getLectureCategories, getLectures } from '@/lib/lectures'
 import styles from './page.module.css'
+import { redirect } from 'next/navigation'
+import { getCurrentUser } from '@/features/auth/lib/session'
+import { withNext } from '@/features/auth/lib/redirect'
 
 export const metadata: Metadata = { title: '내 자료실' }
 export const dynamic = 'force-dynamic'
@@ -14,13 +17,15 @@ type Props = { searchParams: Promise<{ q?: string; category?: string }> }
 
 export default async function LibraryPage({ searchParams }: Props) {
   const params = await searchParams
+  const user = await getCurrentUser()
+  if (!user) redirect(withNext('/login', '/library'))
   let lectures: Awaited<ReturnType<typeof getLectures>> = []
   let categories: string[] = []
   let loadError = false
   try {
     ;[lectures, categories] = await Promise.all([
-      getLectures({ q: params.q, category: params.category }),
-      getLectureCategories(),
+      getLectures(user.id, { q: params.q, category: params.category }),
+      getLectureCategories(user.id),
     ])
   } catch (error) {
     console.error('자료실 불러오기 실패:', error)

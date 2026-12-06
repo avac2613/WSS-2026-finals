@@ -6,6 +6,9 @@ import EmptyState from '@/components/ui/EmptyState/EmptyState'
 import PageContainer from '@/components/layout/pageContainer/PageContainer'
 import { getLectures } from '@/lib/lectures'
 import styles from '../../page.module.css'
+import { redirect } from 'next/navigation'
+import { getCurrentUser } from '@/features/auth/lib/session'
+import { withNext } from '@/features/auth/lib/redirect'
 
 type Props = { params: Promise<{ name: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -17,10 +20,12 @@ export const dynamic = 'force-dynamic'
 export default async function CategoryPage({ params }: Props) {
   const { name } = await params
   const categoryName = decodeURIComponent(name)
+  const user = await getCurrentUser()
+  if (!user) redirect(withNext('/login', `/library/category/${name}`))
   let lectures: Awaited<ReturnType<typeof getLectures>> = []
   let loadError = false
   try {
-    lectures = await getLectures({ category: categoryName })
+    lectures = await getLectures(user.id, { category: categoryName })
   } catch (error) {
     console.error('분류 자료 조회 실패:', error)
     loadError = true

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
 import { LinkButton } from '@/components/ui/Button/Button'
 import Card from '@/components/ui/Card/Card'
 import EmptyState from '@/components/ui/EmptyState/EmptyState'
@@ -8,6 +7,9 @@ import PageContainer from '@/components/layout/pageContainer/PageContainer'
 import { getLecture } from '@/lib/lectures'
 import DeleteLectureButton from './DeleteLectureButton'
 import styles from './page.module.css'
+import { notFound, redirect } from 'next/navigation'
+import { getCurrentUser } from '@/features/auth/lib/session'
+import { withNext } from '@/features/auth/lib/redirect'
 
 export const metadata: Metadata = { title: '자료 보기' }
 export const dynamic = 'force-dynamic'
@@ -15,9 +17,11 @@ type Props = { params: Promise<{ id: string }> }
 
 export default async function LibraryDetailPage({ params }: Props) {
   const { id } = await params
+  const user = await getCurrentUser()
+  if (!user) redirect(withNext('/login', `/library/${id}`))
   let lecture: Awaited<ReturnType<typeof getLecture>> = null
   try {
-    lecture = await getLecture(id)
+    lecture = await getLecture(id, user.id)
   } catch (error) {
     console.error('자료 상세 조회 실패:', error)
   }
